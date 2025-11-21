@@ -1,0 +1,162 @@
+/* --- Barra superior fija --- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(26, 115, 232, 0.95);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 999;
+}
+
+/* --- Logo --- */
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* --- Fondo general --- */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1a73e8, #d93025); 
+  padding: 20px;
+  font-family: "Inter", sans-serif;
+  height: calc(100dvh - 60px); /* altura total menos barra */
+  margin-top: 60px; /* empuja el contenido debajo de la barra */
+  box-sizing: border-box;
+}
+
+/* --- Card estilo moderno --- */
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 40px 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  color: white;
+  text-align: center;
+  border: 2px solid #ffffff;
+  box-sizing: border-box;
+}
+
+/* --- Títulos --- */
+.login-title {
+  font-size: 30px;
+  margin-bottom: 5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  margin-bottom: 25px;
+  opacity: 0.9;
+  color: #f5f5f5;
+}
+
+/* --- Inputs flotantes --- */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 15px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  color: #000;
+}
+
+.input-group label {
+  position: absolute;
+  left: 15px;
+  top: 18px;
+  font-size: 16px;
+  color: #1a73e8;
+  opacity: 0.85;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  background: transparent;
+  padding: 0 5px;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -10px;
+  left: 10px;
+  font-size: 12px;
+  color: #ffffff;
+  background: rgba(255, 0, 0, 0.404);
+  border-radius: 3px;
+  padding: 0 5px;
+}
+
+/* --- Botón --- */
+.login-btn {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  background: #0079db;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  margin-top: 10px;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+  background: #004db1;
+}
+
+/* --- Texto inferior --- */
+.small-text {
+  font-size: 12px;
+  margin-top: 20px;
+  opacity: 0.85;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.small-text:hover {
+  text-decoration: underline;
+  color: rgb(255, 217, 0);
+  font-weight: bolder;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+  }
+
+  .login-title {
+    font-size: 24px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .input-group input {
+    padding: 12px 12px;
+  }
+}

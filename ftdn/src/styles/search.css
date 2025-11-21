@@ -1,0 +1,400 @@
+/* --------------------------- */
+/* PAGE CONTAINER */
+/* --------------------------- */
+.search-page {
+  padding: 40px 20px;
+  font-family: "Inter", sans-serif;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+/* --------------------------- */
+/* SEARCH BOX */
+/* --------------------------- */
+.search-box {
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.search-box label {
+  flex-basis: 100%;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: all 0.2s;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: #0079db;
+  box-shadow: 0 0 5px rgba(0, 121, 219, 0.3);
+}
+
+.search-box button {
+  padding: 10px 25px;
+  background: #0079db;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.search-box button:hover {
+  background: #005bb5;
+  transform: translateY(-2px);
+}
+
+/* --------------------------- */
+/* ERROR MESSAGE */
+/* --------------------------- */
+.error {
+  color: #e63946;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* --------------------------- */
+/* RESULTS TABLE */
+/* --------------------------- */
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.thead-class {
+}
+
+.results-table th,
+.results-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.results-table th {
+  background: #0079db;
+  color: #fff;
+  font-weight: 600;
+}
+
+.results-table tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.results-table tbody tr:hover {
+  background: #dbe9ff;
+}
+
+.link-btn {
+  color: #0079db;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.link-btn:hover {
+  color: #005bb5;
+}
+
+.link-btn.download {
+  color: #28a745;
+}
+
+.link-btn.download:hover {
+  color: #1e7e34;
+}
+
+.container-tbl {
+  margin: 0 20px;
+}
+
+/* --------------------------- */
+/* RESPONSIVE TABLE */
+/* --------------------------- */
+@media (max-width: 768px) {
+  .search-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box input,
+  .search-box button {
+    width: 100%;
+  }
+
+  .results-table th,
+  .results-table td {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+/* -------------------------- filter css */
+
+/* Contenedor de todos los filtros */
+.filter-group-select {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  /* border-radius: 8px; 
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);  */
+}
+
+/* Estilo de cada grupo de filtro */
+.sec-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 180px;
+}
+
+/* Estilos de las etiquetas */
+.sec-group label {
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Estilos de los select */
+.sec-group select {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Efecto al hacer hover en el select */
+.sec-group select:hover {
+  border-color: #007bff;
+}
+
+/* Efecto cuando el select está enfocado */
+.sec-group select:focus {
+  border-color: #0056b3;
+  box-shadow: 0 0 5px rgba(0, 86, 179, 0.5);
+}
+
+/* ---------- anim loading */
+/* Estilo general de la página */
+.container-tbl {
+  width: 90%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Animación de carga */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 1.5em;
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.link-btn {
+  color: #4caf50;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Estilo de paginación */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  background-color: #4caf50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.pagination button:hover {
+  background-color: #45a049;
+}
+
+.pagination button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+/* new table desing */
+
+/* Estilo general para la lista de resultados */
+.results-list {
+  margin-top: 20px;
+  padding: 10px;
+}
+
+/* Estilo para cada elemento de la lista */
+.result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  border: 1px solid #b8b8b8;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background-color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  flex-wrap: wrap;
+}
+
+/* Efecto hover para los items de la lista */
+.result-item:hover {
+  transform: translateY(-5px);
+  background-color: #b9b9b9;
+}
+
+/* Estilo para la miniatura (15-20% del contenedor) */
+.thumbnail {
+  width: 20%; /* 15-20% de la lista */
+  height: 0;
+  padding-bottom: 20%; /* Mantenerlo cuadrado */
+  margin-right: 15px;
+  background-size: cover;
+  background-position: center;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+}
+
+/* Estilo para la información del documento */
+.result-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 70%; /* Usamos 70% para que ocupe el espacio restante */
+}
+
+/* Título del documento */
+.document-title h3 {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+/* Estilo para la meta información (distribuir por todo el contenedor) */
+.document-meta {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.meta-item {
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.meta-item strong {
+  font-weight: bold;
+}
+
+/* Estilo para el botón "Ver" */
+.link-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #4caf50;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+  width: 100px;
+  align-self: flex-end;
+  margin-top: 15px;
+}
+
+.link-btn:hover {
+  background-color: #0079db;
+}
+
+.division {
+  padding: 8% 0;
+  border-left: 1px solid black;
+}
+
+@media (min-width: 360px) and (max-width: 1459px) {
+  /* Cambiar la dirección de los elementos a columna */
+  .search-page {
+    flex-direction: column; /* Los elementos estarán apilados verticalmente */
+    align-items: flex-start; /* Alinear al inicio para evitar que queden centrados */
+  }
+
+  /* Asegurarse de que el divider (barra vertical) se oculte en pantallas pequeñas */
+  .division {
+    display: none;
+  }
+
+  /* Estilo para el filtro que también se apilará */
+  .filter-container {
+    width: 100%; /* Hacer que ocupe todo el ancho */
+  }
+
+  /* Ajuste para los inputs y botones en pantallas pequeñas */
+  .search-box {
+    width: 100%; /* Ocupa todo el ancho disponible */
+  }
+
+  #searchInput {
+    width: 100%; /* Hacer que el input ocupe todo el ancho */
+    margin-right: 0; /* Quitar margen derecho */
+  }
+
+  button {
+    width: 100%; /* Asegurar que el botón también ocupe todo el ancho */
+    margin-top: 10px;
+  }
+}

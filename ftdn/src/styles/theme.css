@@ -1,0 +1,36 @@
+/* ===========================
+   🎨 TEMA CLARO (DEFAULT)
+   =========================== */
+body[data-theme="light"] {
+  --bg-card: #ffffff;
+  --bg-hover: #ffffff;
+  --card-shadow: rgba(0,0,0,0.1);
+  --card-shadow-hover: rgba(0,0,0,0.15);
+  --approval-border: #0066cc;
+  --text-primary: #111;
+}
+
+/* ===========================
+   🌙 TEMA OSCURO
+   =========================== */
+body[data-theme="dark"] {
+  --bg-card: #1e1e1e;
+  --bg-hover: #2a2a2a;
+  --card-shadow: rgba(0,0,0,0.4);
+  --card-shadow-hover: rgba(0,0,0,0.6);
+  --approval-border: #4dabf7; /* celeste */
+  --text-primary: #e6e6e6;
+}
+
+/* ===========================
+   🌈 TEMA PERSONALIZADO (DOM)
+   Estilo vibrante / gamer / moderno
+   =========================== */
+body[data-theme="dom"] {
+  --bg-card: #101528;
+  --bg-hover: #161c34;
+  --card-shadow: rgba(0,0,50,0.4);
+  --card-shadow-hover: rgba(0,0,80,0.5);
+  --approval-border: #ff0077; /* rosa neon */
+  --text-primary: #89d2ff;    /* azul suave */
+}

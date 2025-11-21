@@ -1,0 +1,36 @@
+/* =========================================
+   CONTENEDOR GENERAL DEL DASHBOARD
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  overflow-x: hidden; /* evita scroll horizontal */
+}
+
+
+.dashboard-page {
+  padding-top: 60px; /* espacio para tu navbar */
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Toma el color del tema */
+.dashboard-page.light {
+  background: #f2f4f8;
+  color: #111;
+}
+
+.dashboard-page.dark {
+  background: #121212;
+  color: #f5f5f5;
+}
+
+.dashboard-page.dom {
+  background: #0a0e1a;
+  color: #89d2ff;
+}

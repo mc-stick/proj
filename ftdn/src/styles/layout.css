@@ -1,0 +1,154 @@
+
+/* ---------- NAVBAR BASE ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  z-index: 1000;
+  transition: background 0.3s, color 0.3s;
+}
+
+.page-content {
+  margin-top: 60px; /* espacio para la navbar */
+  padding: 20px;
+  min-height: calc(100vh - 60px);
+}
+
+
+/* ---------- LOGO ---------- */
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: inherit;
+}
+
+/* ---------- LINKS ---------- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.nav-links a:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+/* ---------- LINKS ---------- */
+.nav-links a {
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 5px;
+  position: relative; /* necesario para pseudo-elemento */
+  transition: color 0.2s;
+}
+
+/* Pseudo-elemento para subrayado animado */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: currentColor; /* mismo color que el link */
+  transition: width 0.3s ease;
+}
+
+/* Hover: expandir subrayado */
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ---------- HAMBURGER ---------- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+/* ---------- PAGE CONTENT ---------- */
+.page-content {
+  margin-top: 70px; /* navbar */
+  padding: 30px;
+  min-height: calc(100vh - 70px);
+}
+
+/* ---------- THEMES ---------- */
+
+/* LIGHT THEME */
+.navbar.light {
+  background: #f4f4f4;
+  color: #222;
+}
+
+.navbar.light a {
+  color: #222;
+}
+
+/* DARK THEME */
+.navbar.dark {
+  background: #222;
+  color: white;
+}
+
+.navbar.dark a {
+  color: white;
+}
+
+/* CUSTOM DOM THEME */
+.navbar.dom {
+  background: #6a0dad; /* violeta intenso */
+  color: #fff3ff;
+}
+
+.navbar.dom a {
+  color: #fff3ff;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    width: 200px;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    height: calc(100vh - 60px);
+    background: inherit;
+    transition: right 0.3s ease-in-out;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <title>Buscar Documentos WCC</title>
+  </head>
+
+  <body>
+    <h1>Buscar Documentos WCC</h1>
+
+    <div class="box">
+      <label>Buscar documento:</label><br />
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Ingresa texto para buscar..." />
+      <button onclick="buscar()">Buscar</button>
+      <p id="error"></p>
+    </div>
+
+    <table id="resultsTable" style="display: none">
+      <thead>
+        <tr>
+          <th>Miniatura</th>
+          <th>Documento</th>
+          <th>Título</th>
+          <th>Creado por</th>
+          <th>Fecha</th>
+          <th>Versión</th>
+          <th>Cuenta</th>
+          <th>Comentarios</th>
+          <th>Ver</th>
+          <th style="background-color: green;">Descargar</th>
+        </tr>
+      </thead>
+
+      <tbody id="resultsBody"></tbody>
+    </table>
+
+    <script>
+      async function buscar() {
+        const query = document.getElementById("searchInput").value.trim();
+        const error = document.getElementById("error");
+        const table = document.getElementById("resultsTable");
+        const tbody = document.getElementById("resultsBody");
+
+        error.textContent = "";
+        tbody.innerHTML = "";
+        table.style.display = "none";
+
+        try {
+          //const response = await fetch(`http://localhost:3000/search`);
+          const response = await fetch(`http://localhost:3000/searchJS?field=dDocName&value=${encodeURIComponent(query)}`);
+
+          // http://192.168.1.203:16200/documents/files/%7BdDocName%7D/data
+
+          if (!response.ok) {
+            throw new Error("Error en la solicitud.");
+          }
+
+        
+
+          const data = await response.json(); 
+          
+          console.log('response', data)
+
+          if (!data.items || data.items.length === 0) {
+            error.textContent = "No se encontraron documentos.";
+            return;
+          }
+
+          table.style.display = "table";
+
+          data.items.forEach((doc) => {
+            const tr = document.createElement("tr");
+
+            tr.innerHTML = `
+                <td> <img src="http://localhost:3000/doc/thumbnail/${doc.dDocName}" style="width:60px; height:auto; border-radius:4px; object-fit:cover;"></td>
+                <td>${doc.dDocName}</td>
+                <td>${doc.title}</td>
+                <td>${doc.createdBy}</td>
+                <td>${doc.createdTime}</td>
+                <td>${doc.version}</td>
+                <td>${doc.dDocAccount || "N/A"}</td>
+                <td>${doc.xComments || ""}</td>
+                <td>
+                    <a class="link-btn" target="_blank"
+                       href="${generateWccUrl(doc.dDocName)}">
+                       Ver
+                    </a>
+                </td>
+                <td >
+                    <a style="color: yellow;" class="link-btn" target="_blank"
+                       href="${generateDWLDWccUrl(doc.dDocName)}">
+                       Descargar
+                    </a>
+                </td>
+            `;
+
+            tbody.appendChild(tr);
+          });
+        } catch (err) {
+          console.error(err);
+          error.textContent = "Error al procesar la búsqueda.";
+        }
+      }
+
+      // 🔗 Genera el link real para ver el documento
+      function generateWccUrl(docName) {
+        return `http://localhost:3000/doc/${docName}`;
+      }
+      function generateDWLDWccUrl(docName) {
+        return `http://192.168.1.203:16200/documents/files/${docName}/data`;
+      }
+    </script>
+  </body>
+</html>
